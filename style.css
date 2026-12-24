@@ -1,0 +1,377 @@
+/* ===== OVERFLOW テーマ（電脳空間・ネオン） =====
+   色: シアン #00e5ff / マゼンタ #ff2bd6 / 紫 #b44dff / 紺 #0d1030 */
+
+/* 背景: 紺のグラデーションに、ネオンのグリッドを重ねる */
+html {
+    background-color: #070818;
+    background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(180, 77, 255, 0.35) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 100%, rgba(0, 229, 255, 0.18) 0%, transparent 55%),
+        linear-gradient(rgba(255, 43, 214, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.07) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    background-attachment: fixed;
+    min-height: 100%;
+}
+
+body {
+    max-width: 960px;
+    margin: 36px auto 72px auto;
+    padding: 48px 56px;
+    background: rgba(13, 16, 48, 0.92);
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    border-radius: 18px;
+    box-shadow: 0 0 40px rgba(0, 229, 255, 0.15), 0 0 80px rgba(255, 43, 214, 0.10);
+    font-family: "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+    color: #dfe6ff;
+    line-height: 1.85;
+}
+
+/* ===== 見出し ===== */
+h1, h2, h3, h4 {
+    font-weight: bold;
+    border: none;
+}
+
+h2 {
+    font-size: 1.45em;
+    color: #ffffff;
+    margin-top: 2.6em;
+    padding: 0.45em 1em;
+    background: linear-gradient(90deg, rgba(255, 43, 214, 0.35) 0%, rgba(180, 77, 255, 0.18) 45%, transparent 100%);
+    border-left: 5px solid #ff2bd6;
+    border-radius: 0 10px 10px 0;
+    text-shadow: 0 0 10px rgba(255, 43, 214, 0.6);
+}
+
+h3 {
+    font-size: 1.22em;
+    color: #00e5ff;
+    margin-top: 2em;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.4);
+    text-shadow: 0 0 8px rgba(0, 229, 255, 0.45);
+}
+
+h4 {
+    font-size: 1.05em;
+    color: #ff7be5;
+    margin-top: 1.6em;
+}
+
+strong {
+    color: #7ff0ff;
+}
+
+a {
+    color: #7ff0ff;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #ff7be5;
+    text-decoration: underline;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00e5ff, #ff2bd6, transparent);
+    margin: 2.4em 0;
+}
+
+/* ===== 画像 ===== */
+img {
+    max-width: 100%;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    display: block;
+    margin: 1em auto;
+}
+
+/* 一番上のロゴは枠を付けない */
+img.logo {
+    border: none;
+    border-radius: 0;
+}
+
+/* 表の中の画像は上下の余白を小さくする */
+td img {
+    margin: 0.4em auto;
+}
+
+/* ===== 表 ===== */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 1.2em 0;
+}
+
+table > thead > tr > th {
+    background: linear-gradient(90deg, #12366a, #3a1a6a);
+    color: #ffffff;
+    padding: 10px 16px;
+    text-align: left;
+    border: none;
+}
+
+table > tbody > tr > td,
+table > tbody > tr > th {
+    padding: 9px 16px;
+    border: none;
+    border-top: 1px solid rgba(0, 229, 255, 0.15);
+    vertical-align: top;
+}
+
+table > tbody > tr:nth-child(even) > td {
+    background: rgba(0, 229, 255, 0.04);
+}
+
+/* ===== コード ===== */
+pre, pre.hljs {
+    background: #05061a !important;
+    border: 1px solid rgba(180, 77, 255, 0.45) !important;
+    border-radius: 10px !important;
+    padding: 18px 22px !important;
+    line-height: 1.6;
+}
+
+pre code, pre code * {
+    background: transparent !important;
+    color: #cfe9ff !important;
+}
+
+/* Markdown PDF が付ける色付けのうち、コメント・キーワード・文字列だけ色を変える */
+pre .hljs-comment {
+    color: #7d86b8 !important;
+}
+
+pre .hljs-keyword, pre .hljs-type, pre .hljs-built_in {
+    color: #ff7be5 !important;
+}
+
+pre .hljs-string, pre .hljs-number, pre .hljs-attr {
+    color: #7ff0ff !important;
+}
+
+:not(pre):not(.hljs) > code {
+    background: rgba(0, 229, 255, 0.12);
+    color: #7ff0ff;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 0.9em;
+}
+
+/* ===== 引用（要点） ===== */
+blockquote {
+    background: rgba(180, 77, 255, 0.12);
+    border-left: 4px solid #b44dff;
+    border-radius: 0 10px 10px 0;
+    padding: 10px 20px;
+    margin: 1.2em 0;
+    color: #dfe6ff;
+}
+
+/* ===== 折りたたみ ===== */
+details {
+    background: rgba(0, 229, 255, 0.04);
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    border-radius: 12px;
+    margin: 1em 0;
+    overflow: hidden;
+}
+
+details > summary {
+    padding: 13px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #ffffff;
+    background: linear-gradient(90deg, rgba(0, 229, 255, 0.22), rgba(180, 77, 255, 0.12));
+    list-style: none;
+    user-select: none;
+}
+
+details > summary::-webkit-details-marker {
+    display: none;
+}
+
+details > summary::before {
+    content: "▶ ";
+    font-size: 0.75em;
+    color: #00e5ff;
+}
+
+details[open] > summary::before {
+    content: "▼ ";
+}
+
+details > summary:hover {
+    background: linear-gradient(90deg, rgba(0, 229, 255, 0.32), rgba(255, 43, 214, 0.18));
+}
+
+details > *:not(summary) {
+    margin-left: 24px;
+    margin-right: 24px;
+}
+
+/* 左右の余白の分だけ表を狭くする（100% のままだと右へはみ出す） */
+details > table {
+    width: calc(100% - 48px);
+}
+
+/* ===== リスト ===== */
+ul li, ol li {
+    margin: 0.35em 0;
+}
+
+/* ===== 目次に戻る ===== */
+a.to-top {
+    display: inline-block;
+    margin-top: 1em;
+    padding: 3px 16px;
+    border: 1px solid #00e5ff;
+    border-radius: 20px;
+    font-size: 0.85em;
+    color: #00e5ff !important;
+}
+
+a.to-top:hover {
+    background: #00e5ff;
+    color: #0d1030 !important;
+    text-decoration: none;
+}
+
+/* ===== まだ用意していない素材や文章の目印（入れたら、その div ごと消す） ===== */
+.todo {
+    border: 2px dashed #ff2bd6;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 1em 0;
+    text-align: center;
+    color: #ff7be5;
+    background: rgba(255, 43, 214, 0.06);
+}
+
+/* ===== スマホ ===== */
+@media (max-width: 720px) {
+    body {
+        margin: 0;
+        padding: 24px 18px;
+        border-radius: 0;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+/* 文の中に置く目印（入れたら、その span ごと消す） */
+.todo-inline {
+    color: #ff7be5;
+    border-bottom: 1px dashed #ff2bd6;
+}
+
+/* ===== 一番上のキャッチコピーとリンク ===== */
+.catch {
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 1.4em 0;
+}
+
+.link {
+    padding: 9px 22px;
+    border: 1px solid #00e5ff;
+    border-radius: 24px;
+    font-weight: bold;
+    color: #7ff0ff;
+}
+
+a.link:hover {
+    background: #00e5ff;
+    color: #0d1030;
+    text-decoration: none;
+}
+
+/* まだ URL がないリンク（URL ができたら a タグに替え、todo-link を消す） */
+.todo-link {
+    border: 1px dashed #ff2bd6;
+    color: #ff7be5;
+}
+
+/* 説明の図（SVG）と、画像の下の説明 */
+img.fig {
+    border-color: rgba(180, 77, 255, 0.45);
+}
+
+.cap {
+    text-align: center;
+    font-size: 0.9em;
+    color: #aab4dc;
+    margin-top: -0.4em;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* ===== 自己紹介（左に写真、右に文章） ===== */
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin: 1.4em 0;
+}
+
+.profile-photo {
+    flex: 0 0 180px;
+    width: 180px;
+    height: 180px;
+    box-sizing: border-box;
+    margin: 0;
+    object-fit: cover;
+}
+
+div.profile-photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile .links {
+    justify-content: flex-start;
+    margin-bottom: 0;
+}
+
+@media (max-width: 720px) {
+    .profile {
+        flex-direction: column;
+    }
+
+    .profile .links {
+        justify-content: center;
+    }
+}

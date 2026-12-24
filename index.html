@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OVERFLOW | 森岡 大地</title>
+<meta name="description" content="速度が火力と盾になる 3D TPS『OVERFLOW』の作品ページ">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<img loading="lazy" class="logo" src="sprite/Logo.png" width="760" alt="OVERFLOW">
+<p class="catch">止まるな。あふれろ。</p>
+<div class="links">
+<span class="link todo-link">▶ 紹介動画（URL 準備中）</span>
+<a class="link" href="https://github.com/MoriokaDaichi/KappaCupWinter_OVERFLOW">&lt;/&gt; ソースコード</a>
+<span class="link todo-link">⬇ 実行ファイル（URL 準備中）</span>
+</div>
+<img loading="lazy" src="movie/Breach.gif" width="640" alt="最高速で巨大な防壁を突き破る">
+<hr>
+<a id="profile"></a>
+<h2>1. 自己紹介</h2>
+<h3>森岡 大地（もりおか だいち）</h3>
+<p>河原電子ビジネス専門学校 ゲームクリエイター科 1年　／　ゲームプログラマー志望</p>
+<div class="profile">
+<img loading="lazy" class="profile-photo" src="sprite/Profile.png" alt="森岡 大地の顔写真">
+<div class="profile-text">
+<p>趣味で作ったゲームを友人に遊んでもらったとき、楽しそうにプレイしてくれたことがうれしくて、ゲームプログラマーを目指すようになりました。</p>
+<div class="links">
+<a class="link" href="https://github.com/MoriokaDaichi">GitHub</a>
+<a class="link" href="mailto:ca01264033@st.kawahara.ac.jp">ca01264033@st.kawahara.ac.jp</a>
+</div>
+</div>
+</div>
+<h4>得意なこと</h4>
+<table><thead><tr><th>得意なこと</th><th>OVERFLOW での例</th></tr></thead><tbody>
+<tr><td><strong>計測して原因を調べ、改善すること</strong></td><td>区間タイマーで遅い所を調べ、約 22 秒の読み込みを約 4 秒に縮めた（<a href="#loading">4-7. 読み込みの改善</a>）</td></tr>
+<tr><td><strong>拡張しやすいクラス設計</strong></td><td>大きくなった <code>Player</code> クラスを役割ごとに分け、プレイヤーと 3 種類の敵を同じクラスで動かした（<a href="#character">4-4. キャラクター設計</a>）</td></tr>
+</tbody></table>
+<h4>好きなゲームと、そこから学んだこと</h4>
+<table><thead><tr><th>ゲーム</th><th>学んだこと</th></tr></thead><tbody>
+<tr><td>ペルソナ5 ザ・ロイヤル</td><td>UI や音楽がスタイリッシュだと、プレイしているだけで楽しくなる</td></tr>
+<tr><td>ELDEN RING</td><td>ビルドの幅が広いと、いろいろな戦い方ができて、戦闘アクションがおもしろくなる</td></tr>
+<tr><td>Shadowverse</td><td>カードを出すときや進化させるときの演出が、操作の気持ちよさにつながる</td></tr>
+</tbody></table>
+<a id="toc"></a>
+<h2>目次</h2>
+<ul><li><a href="#overview">2. 作品概要・ゲーム内容</a></li><li><a href="#features">3. 機能一覧</a></li><li><a href="#tech">4. 技術紹介</a><ul><li><a href="#wallrun">4-1. 壁走り</a></li><li><a href="#swing">4-2. グラップルのスイング</a></li><li><a href="#speed">4-3. 速度システム</a></li><li><a href="#character">4-4. ステートマシンとデータ駆動によるキャラクター設計</a></li><li><a href="#lead-shot">4-5. 敵の予測射撃</a></li><li><a href="#camera">4-6. 速度感を出すカメラ</a></li><li><a href="#loading">4-7. 読み込みの改善（約 22 秒 → 約 4 秒）</a></li></ul></li><li><a href="#process">5. ボツ案・仕様変更</a></li><li><a href="#assets">6. 素材クレジット</a></li></ul>
+<hr>
+<a id="overview"></a>
+<h2>2. 作品概要・ゲーム内容</h2>
+<h3>作品概要</h3>
+<table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>タイトル</td><td>OVERFLOW</td></tr>
+<tr><td>ジャンル</td><td>3D TPS × 高速移動シューティング</td></tr>
+<tr><td>制作人数</td><td>1人</td></tr>
+<tr><td>制作期間</td><td>2026年10月〜12月</td></tr>
+<tr><td>プレイ人数</td><td>1人</td></tr>
+<tr><td>対応環境</td><td>Windows 11 ／ Xbox・DualSense・Switch Pro コントローラー</td></tr>
+<tr><td>使用言語</td><td>C++、HLSL</td></tr>
+<tr><td>エンジン</td><td>学内エンジン（k2Engine）／ DirectX 12</td></tr>
+<tr><td>使用ツール</td><td>Visual Studio 2026、3ds Max、Blender、Effekseer、GitHub、Notion</td></tr>
+</tbody></table>
+<h3>ゲーム内容</h3>
+<p>電脳空間を駆け抜け、ゴールの巨大な防壁を体当たりで突き破るタイムアタックです。<br>
+<strong>速さがそのまま火力と盾になる</strong>ので、立ち止まらずに加速し続けるほど強くなります。</p>
+<table><thead><tr><th style="text-align:center">1. 走って加速する</th><th style="text-align:center">2. 敵を倒してさらに速く</th><th style="text-align:center">3. 最高速で突き破る</th></tr></thead><tbody>
+<tr><td style="text-align:center"><img loading="lazy" src="movie/WallRun.gif" width="280" alt="壁走りとダッシュ板で加速する"></td><td style="text-align:center"><img loading="lazy" src="movie/LockOn.gif" width="280" alt="敵を自動でロックして倒す"></td><td style="text-align:center"><img loading="lazy" src="movie/Overdrive.gif" width="280" alt="OVERDRIVE に入る"></td></tr>
+<tr><td style="text-align:center">壁走り・スイング・ダッシュ板</td><td style="text-align:center">枠に入った敵を自動でロック</td><td style="text-align:center">OVERDRIVE の間だけ防壁を破れる</td></tr>
+</tbody></table>
+<table><thead><tr><th style="text-align:center">タイトル</th><th style="text-align:center">リザルト</th></tr></thead><tbody>
+<tr><td style="text-align:center"><img loading="lazy" src="sprite/Title.png" width="420" alt="タイトル画面"></td><td style="text-align:center"><img loading="lazy" src="sprite/Result.png" width="420" alt="リザルト画面。タイム・平均速度Lv・ランクが出る"></td></tr>
+</tbody></table>
+<a href="#toc" class="to-top">⇑ 目次に戻る</a>
+<hr>
+<a id="features"></a>
+<h2>3. 機能一覧</h2>
+<p>機能の名前を押すと、くわしい説明へ移動します。</p>
+<table><thead><tr><th>機能</th><th>内容</th><th>技術的なポイント</th></tr></thead><tbody>
+<tr><td><a href="#wallrun">壁走り</a></td><td>壁に触れると自動で走り出す</td><td>レイで壁を探し、壁の向きから走る向きを計算する</td></tr>
+<tr><td><a href="#swing">スイング</a></td><td>アンカーにワイヤーを刺し、振り子のように進む</td><td>物理エンジンに頼らず、速度の計算で振り子を作る</td></tr>
+<tr><td><a href="#lock">アンカーの自動ロック</a></td><td>狙うアンカーをゲームが選ぶ</td><td>角度と距離に点数を付け、いちばん高いものを選ぶ</td></tr>
+<tr><td><a href="#speed">速度システム</a></td><td>速さで Lv が決まり、弾が強くなる</td><td>「基礎速度」と「上乗せ」の 2 つに分ける</td></tr>
+<tr><td><a href="#character">キャラクター設計</a></td><td>プレイヤーも敵も同じクラスで動く</td><td>ステートマシンと、JSON の切り替え表</td></tr>
+<tr><td><a href="#lead-shot">敵の予測射撃</a></td><td>動くプレイヤーの少し先を狙う</td><td>弾が届くまでの時間から先読みする</td></tr>
+<tr><td><a href="#camera">速度感を出すカメラ</a></td><td>速いほど広く見せ、壁走りで傾く</td><td>速さの割合をなめらかに追う</td></tr>
+<tr><td><a href="#loading">読み込みの改善</a></td><td>約 22 秒の停止を約 4 秒に</td><td>計測、使い回し、先読み、フレーム分け</td></tr>
+</tbody></table>
+<a href="#toc" class="to-top">⇑ 目次に戻る</a>
+<hr>
+<a id="tech"></a>
+<h2>4. 技術紹介</h2>
+<a id="wallrun"></a>
+<h3>4-1. 壁走り</h3>
+<img loading="lazy" src="movie/WallRun.gif" width="600" alt="左右の壁を壁走りで進む">
+<p>空中で壁に触れると、自動で壁を走り出します。</p>
+<blockquote><p><strong>課題</strong>：高速で動いている途中に「壁走りボタン」まで押させると、操作が忙しくなる。</p></blockquote>
+<h4>仕組み</h4>
+<img loading="lazy" class="fig" src="sprite/Fig_WallRun.svg" width="900" alt="左右にレイを飛ばして壁を探し、壁の法線から走る向きを計算する図">
+<p>レイは「見えない線を飛ばして、何かに当たるか調べる」仕組みです。法線は「面がどちらを向いているか」を表す向きです。</p>
+<h4>工夫と効果</h4>
+<table><thead><tr><th>工夫</th><th>効果</th></tr></thead><tbody>
+<tr><td>ボタンを使わず、「空中・スティック入力・一定の速さ」がそろえば自動で始まる</td><td>操作を増やさずに、壁を使った加速ができる</td></tr>
+<tr><td>計算した走る向きが今の進む向きと逆なら、反転する</td><td>左右どちらの壁でも、来た勢いのまま前へ走れる</td></tr>
+<tr><td>上や下を向いた面は壁とみなさない</td><td>床や坂で壁走りが始まらない</td></tr>
+<tr><td>2 秒までは高さを保ち、過ぎると弱い重力でゆっくり落ちる</td><td>急に落とされず、次へ跳ぶ合図にもなる</td></tr>
+<tr><td>壁を離れてから 0.3 秒は、張り付けない</td><td>壁ジャンプした直後に、同じ壁へ吸い付かない</td></tr>
+</tbody></table>
+<p><strong>結果</strong>：壁に触れる → 走る → 跳ぶ → 反対の壁へ、と止まらずにつながるようになりました。</p>
+<a href="#toc" class="to-top">⇑ 目次に戻る</a>
+<a id="swing"></a>
+<h3>4-2. グラップルのスイング</h3>
+<img loading="lazy" src="movie/Swing.gif" width="600" alt="グラップルでスイングする">
+<p>RB を押している間、アンカーにワイヤーを刺して振り子のように進みます。</p>
+<blockquote><p><strong>課題</strong>：ロープを物理エンジンにまかせると、引く強さや離したときの伸びを、手触りに合わせて細かく調整しにくい。</p></blockquote>
+<h4>仕組み：速度を自分で計算する</h4>
+<img loading="lazy" class="fig" src="sprite/Fig_Swing.svg" width="900" alt="速度のうち、ロープの外へ逃げる成分だけを消して円を描く図">
+<p>速度を「円に沿う速さ」と「外へ逃げる速さ」に分け、外へ逃げる分だけを消します。残った速さで動くと、自然に円を描きます。</p>
+<h4>工夫と効果</h4>
+<table><thead><tr><th>工夫</th><th>効果</th></tr></thead><tbody>
+<tr><td>引く力は「足りない分だけ」足す（毎フレーム足し続けない）</td><td>ばねのように跳ね飛ばされなくなった</td></tr>
+<tr><td>ロープが短くなるほど、ゆっくり巻き上げる</td><td>着いた勢いで飛び出さない</td></tr>
+<tr><td>離したときの速さを、速度システムの「上乗せ」に残す</td><td>スイングの勢いのまま、壁走りや次のスイングへつながる</td></tr>
+</tbody></table>
+<a id="lock"></a>
+<h4>アンカーの自動ロック</h4>
+<p>高速で動きながらアンカーを正確に狙うのは難しいので、狙う相手はゲームが選びます。</p>
+<img loading="lazy" class="fig" src="sprite/Fig_LockOn.svg" width="900" alt="範囲の外や壁の向こうを外し、残った候補に点数を付けて選ぶ図">
+<ul><li><strong>見ている方向を優先する</strong>：距離より角度の重みを大きくし、「見た所に刺さる」ようにしました</li><li><strong>重い計算は最後にする</strong>：距離と角度で候補を減らしてからレイを飛ばし、むだな計算を減らしました</li></ul>
+<p><strong>結果</strong>：プレイヤーは「見る・押す・離す」だけで、狙いを合わせる操作なしにスイングを続けられます。</p>
+<a href="#toc" class="to-top">⇑ 目次に戻る</a>
+<a id="speed"></a>
+<h3>4-3. 速度システム</h3>
+<table><thead><tr><th style="text-align:center">敵を倒して加速する</th><th style="text-align:center">OVERDRIVE に入る</th></tr></thead><tbody>
+<tr><td style="text-align:center"><img loading="lazy" src="movie/LockOn.gif" width="420" alt="敵を倒して速度Lvが上がる"></td><td style="text-align:center"><img loading="lazy" src="movie/Overdrive.gif" width="420" alt="メーターが振り切れて OVERDRIVE に入る"></td></tr>
+</tbody></table>
+<p>このゲームの中心の仕組みです。</p>
+<blockquote><p><strong>課題</strong>：「敵を倒す」と「止まらずに動く」のどちらか片方だけで最高速になると、もう片方をやる意味がなくなる。</p></blockquote>
+<h4>仕組み：速さを 2 つに分ける</h4>
+<img loading="lazy" class="fig" src="sprite/Fig_Speed.svg" width="900" alt="基礎速度だけ、上乗せだけでは最高速に届かず、両方で OVERDRIVE に届く図">
+<table><thead><tr><th>種類</th><th>増える</th><th>減る</th><th>役割</th></tr></thead><tbody>
+<tr><td><strong>基礎速度</strong></td><td>敵を倒す</td><td>被弾・罠</td><td>一度上げると残る、土台の速さ</td></tr>
+<tr><td><strong>上乗せ</strong></td><td>スイング・壁走り・ダッシュ板</td><td>地面を走る・落下・罠</td><td>動きのうまさで積む速さ</td></tr>
+</tbody></table>
+<h4>工夫と効果</h4>
+<table><thead><tr><th>工夫</th><th>効果</th></tr></thead><tbody>
+<tr><td>片方の上限だけでは最高速に届かない値にした</td><td>戦闘と移動の両方をやる理由ができた</td></tr>
+<tr><td>地面を走ると上乗せが減る</td><td>壁走りとスイングで、地面に降りずに進みたくなる</td></tr>
+<tr><td>Lv が上がると、ロックできる数が増え、弾が貫通・爆発する</td><td>「速い＝強い」が遊んで分かる</td></tr>
+<tr><td>OVERDRIVE の間は上乗せが減らず、被弾・罠・落下で終わる</td><td>最高速を守る緊張感が生まれる</td></tr>
+</tbody></table>
+<p>増え方や Lv の境目は JSON（設定ファイル）に出し、Debug 版ではゲームを動かしたまま読み直して調整できます。</p>
+<a href="#toc" class="to-top">⇑ 目次に戻る</a>
+<a id="character"></a>
+<h3>4-4. ステートマシンとデータ駆動によるキャラクター設計</h3>
+<blockquote><p><strong>課題</strong>：最初は 1 つの <code>Player</code> クラスに、入力・移動・壁走り・スイング・射撃をすべて書いていて、約 730 行まで大きくなった。先生のコードレビューでも「Player が大きすぎる」と指摘を受けた。</p></blockquote>
+<h4>仕組み：役割ごとに分ける</h4>
+<img loading="lazy" class="fig" src="sprite/Fig_Character.svg" width="900" alt="Controller が命令を作り、BattleCharacter が State で動き、JSON が違いを決める図">
+<table><thead><tr><th>分けたもの</th><th>役割</th></tr></thead><tbody>
+<tr><td><strong>Controller</strong></td><td>「どう動きたいか」の命令を作る。プレイヤーはパッド、敵は AI</td></tr>
+<tr><td><strong>State</strong></td><td>走る・壁走り・スイングなど、状態ごとの動き</td></tr>
+<tr><td><strong>切り替え表</strong></td><td>どの条件で、どの状態へ移るか。上から順に調べ、最初に成り立った行を使う</td></tr>
+<tr><td><strong>キャラごとの JSON</strong></td><td>使う能力・状態の一覧・切り替え表・調整値</td></tr>
+</tbody></table>
+<h4>切り替え表の例（プレイヤーの一部）</h4>
+<table><thead><tr><th>今の状態</th><th>条件</th><th>次の状態</th><th>一緒にすること</th></tr></thead><tbody>
+<tr><td>空中</td><td>壁を見つけた</td><td>壁走り</td><td></td></tr>
+<tr><td>壁走り</td><td>ジャンプを押した</td><td>空中</td><td>壁ジャンプ</td></tr>
+<tr><td>壁走り</td><td>壁がなくなった</td><td>空中</td><td></td></tr>
+<tr><td>スイング</td><td>ボタンを離した</td><td>空中</td><td>離した勢いを足す</td></tr>
+</tbody></table>
+<p>状態の中に <code>if</code> で切り替えを書くと、キャラが増えるほど分岐が増えます。表にして外へ出し、キャラごとに差し替えられるようにしました。</p>
+<h4>結果</h4>
+<p>プレイヤーと 3 種類の敵が、同じ <code>BattleCharacter</code> クラスで動いています。違いは JSON です。</p>
+<table><thead><tr><th></th><th>プレイヤー</th><th>飛行型の敵（CRAWLER）</th></tr></thead><tbody>
+<tr><td>状態</td><td>7 個</td><td>2 個（待機・飛行）</td></tr>
+<tr><td>切り替え</td><td>20 行</td><td>1 行</td></tr>
+<tr><td>命令を作る人</td><td>パッド</td><td>AI</td></tr>
+</tbody></table>
+<p>「スイングがあるのにグラップルを持っていない」のような JSON の書き間違いは、起動したときに見つけて止めます。</p>
+<a href="#toc" class="to-top">⇑ 目次に戻る</a>
+<a id="lead-shot"></a>
+<h3>4-5. 敵の予測射撃</h3>
+<img loading="lazy" src="movie/LeadShot.gif" width="600" alt="敵の赤い予告線が、進むプレイヤーの先へ伸びる">
+<p class="cap">赤い線が敵の予告線です。通り過ぎた敵が、進む先を後ろから狙っています（スロー再生）</p>
+<blockquote><p><strong>課題</strong>：プレイヤーがとても速いので、今いる場所を狙うと、弾がすべて後ろへ外れる。</p></blockquote>
+<h4>仕組み：弾が届くころの位置を狙う</h4>
+<img loading="lazy" class="fig" src="sprite/Fig_LeadShot.svg" width="900" alt="弾が届くまでにプレイヤーが進む分だけ、先を狙う図">
+<h4>工夫と効果</h4>
+<table><thead><tr><th>工夫</th><th>効果</th></tr></thead><tbody>
+<tr><td>先読みの割合を敵ごとに変える</td><td>同じ仕組みで、正確な砲台と、甘く狙う敵を作り分けられる</td></tr>
+<tr><td>到達時間は「今の距離」で計算する近似にした</td><td>少しずれるが、進路を変え続ける相手には十分で、計算が軽く読みやすい</td></tr>
+<tr><td>撃つ前に予告線を出す</td><td>狙われていることが分かり、進路を変えてよけられる</td></tr>
+<tr><td>狙っている間に見失ったら、最初からやり直す</td><td>壁に隠れれば、すぐ狙われなくなる</td></tr>
+</tbody></table>
+<p><strong>結果</strong>：高速で走っていても、敵の弾を無視できなくなりました。</p>
+<a href="#toc" class="to-top">⇑ 目次に戻る</a>
+<a id="camera"></a>
+<h3>4-6. 速度感を出すカメラ</h3>
+<table><thead><tr><th style="text-align:center">遅いとき（Lv1）</th><th style="text-align:center">速いとき（Lv4）</th></tr></thead><tbody>
+<tr><td style="text-align:center"><img loading="lazy" src="movie/Camera_slow.gif" width="420" alt="遅いときは視野がせまく、カメラが近い"></td><td style="text-align:center"><img loading="lazy" src="movie/Camera_fast.gif" width="420" alt="速いときは視野が広がり、カメラが引く"></td></tr>
+</tbody></table>
+<blockquote><p><strong>課題</strong>：同じカメラのままでは、数値の上で速くなっても、画面からは速さが伝わらない。</p></blockquote>
+<h4>仕組み</h4>
+<img loading="lazy" class="fig" src="sprite/Fig_Camera.svg" width="900" alt="遅いときは視野角60度、速いときは80度に広げて引く。壁走り中は6度傾ける図">
+<p>視野角は「カメラが映す広さ」です。広げると、画面の端の景色が速く流れて見えます。</p>
+<table><thead><tr><th style="text-align:center">壁走り中はカメラが傾く</th></tr></thead><tbody>
+<tr><td style="text-align:center"><img loading="lazy" src="movie/Camera_wall.gif" width="560" alt="壁走りに入るとカメラが壁と反対側へ傾く"></td></tr>
+</tbody></table>
+<h4>工夫と効果</h4>
+<table><thead><tr><th>工夫</th><th>効果</th></tr></thead><tbody>
+<tr><td>速さをそのまま使わず、目標へ少しずつ近づけた値を使う</td><td>細かい速さの揺れで、画面がガタつかない</td></tr>
+<tr><td>壁走り中は、壁と反対の肩越しに自動で移す</td><td>壁でプレイヤーや前が隠れない</td></tr>
+<tr><td>スイング中は、高さだけ遅れて追う（離れすぎない上限つき）</td><td>上下の揺れをおさえて酔いにくくし、振られる勢いも見せる</td></tr>
+</tbody></table>
+<a href="#toc" class="to-top">⇑ 目次に戻る</a>
+<a id="loading"></a>
+<h3>4-7. 読み込みの改善（約 22 秒 → 約 4 秒）</h3>
+<table><thead><tr><th style="text-align:center">改善の途中</th><th style="text-align:center">改善後</th></tr></thead><tbody>
+<tr><td style="text-align:center"><img loading="lazy" src="movie/Load_before.gif" width="420" alt="改善の途中。演出がカクつく"></td><td style="text-align:center"><img loading="lazy" src="movie/Load_after.gif" width="420" alt="改善後。演出がなめらかに動く"></td></tr>
+<tr><td style="text-align:center">絵が変わる回数：約 3 回/秒</td><td style="text-align:center">絵が変わる回数：約 22 回/秒</td></tr>
+</tbody></table>
+<blockquote><p><strong>課題</strong>：タイトルからゲームに入るとき、黒い画面のまま約 22 秒止まっていた。</p></blockquote>
+<h4>まず計測して、原因を確かめる</h4>
+<p>エンジンとゲームに区間タイマーを入れて、どこに時間がかかっているかを調べました。</p>
+<table><thead><tr><th>分かった原因</th><th>対策</th></tr></thead><tbody>
+<tr><td>① 同じモデルのファイルを、作るたびに読み直していた</td><td>使い回す</td></tr>
+<tr><td>② スプライト（2D の絵）を作るたびに、シェーダーを作り直していた</td><td>使い回す</td></tr>
+<tr><td>③ 重いモデルを、ゲームに入る瞬間に読んでいた</td><td>タイトルの間に、別スレッドで先に読む</td></tr>
+<tr><td>④ 1 フレームに全部作ろうとしていた</td><td>フレームに分ける</td></tr>
+</tbody></table>
+<img loading="lazy" class="fig" src="sprite/Fig_LoadTime.svg" width="900" alt="読み込み時間が 22.1 秒、11.5 秒、4.7 秒、3.4 秒と短くなったグラフ">
+<a id="flyweight"></a>
+<h4>リソースの使い回し（フライウェイトパターン）</h4>
+<p>フライウェイトパターンは、<strong>中身が同じで、後から変わらないデータを 1 つだけ持ち、みんなで共有する</strong>設計です。敵が何体いても、モデルの形は同じです。違うのは位置や向きだけなので、形は共有し、位置や向きはそれぞれが持ちます。</p>
+<img loading="lazy" class="fig" src="sprite/Fig_Flyweight.svg" width="900" alt="敵ごとにモデルを読むのをやめ、置き場の1つを共有する図">
+<p>エンジンには、読み込んだデータの置き場（バンク）がもともとありました。計測すると、<strong>置き場を使っていない所が 2 か所</strong>見つかったので、そこを直しました。</p>
+<table><thead><tr><th>使い回したもの</th><th>前</th><th>後</th><th>効果</th></tr></thead><tbody>
+<tr><td>モデルのファイル</td><td>アニメーションの頂点を計算する準備で、毎回読み直していた</td><td>置き場から借りる。なければ読んで登録する</td><td>22.1 秒 → 11.5 秒</td></tr>
+<tr><td>シェーダー</td><td>スプライトを作るたびに、コンパイルしていた</td><td>置き場から借りる。なければ作って登録する</td><td>コンパイル 121 回 → 43 回</td></tr>
+</tbody></table>
+<h4>別スレッドでの先読み</h4>
+<p>タイトル画面を見せている間に、重いモデルと設定ファイルを裏で読んでおきます。置き場に 2 つのスレッドから同時に触ると、データが壊れることがあります。そこで、<strong>別スレッドはファイルを読むだけ</strong>にし、置き場への登録はメインスレッドで行いました。</p>
+<h4>フレーム分け</h4>
+<img loading="lazy" class="fig" src="sprite/Fig_LoadFrame.svg" width="900" alt="1フレームに全部作るのをやめ、小さな作業に分けて少しずつ進める図">
+<p>残った読み込みは、小さな作業に分けました。時間を見ながら少しずつ進め、残りの時間で画面を描きます。読み込み中はゲーム内の時間を止め、先にできた敵が動き出さないようにしています。</p>
+<h4>結果</h4>
+<table><thead><tr><th></th><th>改善前</th><th>改善後</th></tr></thead><tbody>
+<tr><td>読み込みの時間</td><td>約 22 秒</td><td>約 4 秒</td></tr>
+<tr><td>いちばん長い停止</td><td>約 22 秒</td><td>0.17 秒</td></tr>
+<tr><td>読み込み中の画面</td><td>黒い画面で止まる</td><td>ダイブの演出が動き続ける</td></tr>
+</tbody></table>
+<p>フレームに分けると合計の時間は少し延びますが、止まって見えないことを優先しました。</p>
+<p><strong>残っている課題</strong>：演出の入りに 0.1〜0.17 秒の停止が 3 回ほど残っています。シェーダーと描画設定を初めて使うときの準備が主な原因で、直すにはエンジン側の変更が必要です。</p>
+<a href="#toc" class="to-top">⇑ 目次に戻る</a>
+<hr>
+<a id="process"></a>
+<h2>5. ボツ案・仕様変更</h2>
+<h3>照準の操作をなくした</h3>
+<table><thead><tr><th>前</th><th>後</th></tr></thead><tbody>
+<tr><td>LT で構えて、敵を狙って撃つ</td><td>画面中央の枠に入った敵を自動でロックし、RT でホーミング弾を撃つ</td></tr>
+</tbody></table>
+<p>企業の方にゲームを見ていただいたとき、「高速で走りながら構えて視点を変えると、移動と射撃がかみ合わない」と指摘を受けました。原因は、<strong>「速く動く」と「止まって狙う」がぶつかっていた</strong>ことです。</p>
+<p>そこで、狙う腕前の代わりに、<strong>敵が枠に入るように進路を取る</strong>ことを腕前にしました。「止まるな」というテーマにも合うようになりました。</p>
+<h3>そのほかの変更</h3>
+<table><thead><tr><th>前</th><th>後</th><th>理由</th></tr></thead><tbody>
+<tr><td>敵が盾で正面の弾を防ぐ</td><td>盾をなくし、足場の上から撃つ敵にした</td><td>盾があると、ゲームのテンポが止まるため</td></tr>
+<tr><td>弾を 1 発ずつ別のオブジェクトとして作る</td><td>弾をまとめて管理し、1 回の命令でまとめて描く</td><td>撃つと FPS が落ちていたため</td></tr>
+<tr><td>速いとき、体を炎のオーラで包む</td><td>ふだんは出さず、最後の突撃だけで使う</td><td>プレイ中は画面が見づらかったため</td></tr>
+<tr><td>黒い読み込み画面を出す</td><td>電脳空間へ飛び込む演出の裏で読み込む</td><td>待ち時間を、世界観を見せる時間に変えるため</td></tr>
+<tr><td>Back ボタンで最初からやり直せる</td><td>提出版では外した</td><td>押し間違えると、最初に戻ってしまうため</td></tr>
+</tbody></table>
+<a href="#toc" class="to-top">⇑ 目次に戻る</a>
+<hr>
+<a id="assets"></a>
+<h2>6. 素材クレジット</h2>
+<table><thead><tr><th>使った所</th><th>素材・ツール</th></tr></thead><tbody>
+<tr><td>主人公の 3D モデル</td><td>Tripo（生成 AI）</td></tr>
+<tr><td>敵と銃の 3D モデル</td><td>Meshy（生成 AI）</td></tr>
+<tr><td>アニメーション</td><td>Mixamo</td></tr>
+<tr><td>BGM・効果音</td><td>Stable Audio 3（生成 AI）　Powered by Stability AI</td></tr>
+<tr><td>タイトルロゴ</td><td>Midjourney（生成 AI）</td></tr>
+<tr><td>オープニング動画</td><td>Claude（生成 AI）</td></tr>
+<tr><td>エフェクト</td><td>War FX（テクスチャ）、Effekseer</td></tr>
+<tr><td>日本語フォント</td><td>M PLUS 1 Code（SIL Open Font License）</td></tr>
+<tr><td>ライブラリ</td><td>nlohmann/json（MIT License）、SDL3（zlib License）</td></tr>
+</tbody></table>
+<a href="#toc" class="to-top">⇑ 目次に戻る</a>
+</body>
+</html>
